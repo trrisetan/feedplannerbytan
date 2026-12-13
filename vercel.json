@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/lilosmedialab",
+      "destination": "https://lilosmedialab.vercel.app/"
+    },
+    {
+      "source": "/lilosmedialab/:path*",
+      "destination": "https://lilosmedialab.vercel.app/:path*"
+    }
   ]
 }
