@@ -34,13 +34,18 @@
   <script>
     const GAS_URL = "https://script.google.com/macros/s/AKfycbyn1hEEJ8dkYcaKZXgyELCMAR3MazH7ZbaPjmQEMmRyEjZAftblJHFIPKHMu28mXbYJdA/exec";
 
-    // Optional: map extra *.vercel.app domains directly to specific brand view tokens
-    const BRAND_HOSTS = {
-      // "lilos-feed.vercel.app": "PASTE_VIEW_TOKEN_HERE"
+    const BRAND_PATHS = {
+      "/lilos": "1e84443ce3bf48ff",
+      "/tcph": "2b62159fc0ea44c1"
     };
 
-    const hostToken = BRAND_HOSTS[window.location.hostname];
-    const query = window.location.search || (hostToken ? "?view=" + encodeURIComponent(hostToken) : "");
+    const cleanPath = window.location.pathname.toLowerCase().replace(/\/$/, "");
+    const pathToken = BRAND_PATHS[cleanPath];
+
+    const query = pathToken
+      ? "?view=" + encodeURIComponent(pathToken)
+      : window.location.search;
+
     document.getElementById("appFrame").src = GAS_URL + query;
   </script>
 </body>
