@@ -8,6 +8,10 @@
     {
       "source": "/lilosmedialab/:path*",
       "destination": "https://lilosmedialab.vercel.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
